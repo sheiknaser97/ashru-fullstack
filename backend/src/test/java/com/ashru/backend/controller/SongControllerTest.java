@@ -1,20 +1,22 @@
 package com.ashru.backend.controller;
 
+import com.ashru.backend.model.Song;
+import com.ashru.backend.service.SongService;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
 import java.time.LocalDate;
 import java.util.List;
 
-import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.when;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.web.servlet.MockMvc;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
-import com.ashru.backend.model.Song;
-import com.ashru.backend.service.SongService;
 
 // Loads only the web layer, no database, no full server
 @WebMvcTest(SongController.class)
@@ -65,5 +67,21 @@ class SongControllerTest {
         mockMvc.perform(get("/api/songs"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void addSong_withoutAdminKey_shouldReturn401() throws Exception {
+        String songJson = """
+                {
+                  "title": "Hack Test",
+                  "status": "RELEASED",
+                  "releaseDate": "2027-01-01"
+                }
+                """;
+
+        mockMvc.perform(post("/api/songs")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(songJson))
+                .andExpect(status().isUnauthorized());
     }
 }

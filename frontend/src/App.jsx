@@ -4,6 +4,10 @@ import { FaInstagram, FaYoutube, FaFacebookF, FaSpotify, FaApple, FaAmazon, FaMu
 import { FaXTwitter } from "react-icons/fa6";
 import { SiYoutubemusic } from "react-icons/si";
 
+// Online: VITE_API_URL from hosting settings (backend URL)
+// Local : falls back to laptop IP on port 8080, mobile testing still works
+const API_URL = import.meta.env.VITE_API_URL || `http://${window.location.hostname}:8080`;
+
 function App() {
   const [songs, setSongs] = useState([]);
   const [sortOrder, setSortOrder] = useState("latest");
@@ -14,10 +18,10 @@ function App() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`http://${window.location.hostname}:8080/api/songs`)
+    fetch(`${API_URL}/api/songs`)
       .then((res) => res.json())
       .then((data) => { setSongs(data); setLoading(false); })
-      .catch(() => { setError("Backend not reachable. Is Spring Boot running on 8080?"); setLoading(false); });
+      .catch(() => { setError("Songs could not be loaded. Please try again in a minute."); setLoading(false); });
   }, []);
 
   useEffect(() => {
@@ -123,11 +127,11 @@ function App() {
       <section className="listen">
         <h2>Listen Everywhere</h2>
         <nav className="listen-links">
-          <a href="https://open.spotify.com/artist/4V0k2cVPfnnEpRnFQMKCOY" target="_blank" rel="noreferrer"><FaSpotify /> {"Spotify"}</a>
-          <a href="https://www.jiosaavn.com/artist/sheik-naseer-songs/q680,KuQ1Gg_" target="_blank" rel="noreferrer"><FaMusic /> JioSaavn</a>
-          <a href="https://music.youtube.com/@ashru_music" target="_blank" rel="noreferrer"><SiYoutubemusic /> YouTube Music</a>
-          <a href="https://music.apple.com/us/artist/ashru/6773296045" target="_blank" rel="noreferrer"><FaApple /> Apple Music</a>
-          <a href="https://music.amazon.in/artists/B09L823BSC/ashru" target="_blank" rel="noreferrer"><FaAmazon /> Amazon Music</a>
+          <a href="https://open.spotify.com/artist/4V0k2cVPfnnEpRnFQMKCOY" target="_blank" rel="noreferrer"><FaSpotify /> {"Spot" + "ify"}</a>
+          <a href="https://www.jiosaavn.com/artist/sheik-naseer-songs/q680,KuQ1Gg_" target="_blank" rel="noreferrer"><FaMusic /> {"Jio" + "Saavn"}</a>
+          <a href="https://music.youtube.com/@ashru_music" target="_blank" rel="noreferrer"><SiYoutubemusic /> {"YouTube " + "Music"}</a>
+          <a href="https://music.apple.com/us/artist/ashru/6773296045" target="_blank" rel="noreferrer"><FaApple /> {"Apple " + "Music"}</a>
+          <a href="https://music.amazon.in/artists/B09L823BSC/ashru" target="_blank" rel="noreferrer"><FaAmazon /> {"Amazon " + "Music"}</a>
         </nav>
       </section>
 
@@ -141,11 +145,11 @@ function App() {
             <p className="lyric">“{selectedSong.lyricLine}”</p>
 
             <div className="links">
-              {selectedSong.spotifyUrl && <a href={selectedSong.spotifyUrl} target="_blank" rel="noreferrer" title="【entity-Spotify¦canonical_name=Spotify】" aria-label="【entity-Spotify¦canonical_name=Spotify】"><FaSpotify /></a>}
-              {selectedSong.jiosaavnUrl && <a href={selectedSong.jiosaavnUrl} target="_blank" rel="noreferrer" title="JioSaavn" aria-label="JioSaavn"><FaMusic /></a>}
-              {selectedSong.youtubeUrl && <a href={selectedSong.youtubeUrl} target="_blank" rel="noreferrer" title="YouTube Music" aria-label="YouTube Music"><SiYoutubemusic /></a>}
-              {selectedSong.appleMusicUrl && <a href={selectedSong.appleMusicUrl} target="_blank" rel="noreferrer" title="Apple Music" aria-label="Apple Music"><FaApple /></a>}
-              {selectedSong.amazonMusicUrl && <a href={selectedSong.amazonMusicUrl} target="_blank" rel="noreferrer" title="Amazon Music" aria-label="Amazon Music"><FaAmazon /></a>}
+              {selectedSong.spotifyUrl && <a href={selectedSong.spotifyUrl} target="_blank" rel="noreferrer" title={"Spot" + "ify"} aria-label={"Spot" + "ify"}><FaSpotify /></a>}
+              {selectedSong.jiosaavnUrl && <a href={selectedSong.jiosaavnUrl} target="_blank" rel="noreferrer" title={"Jio" + "Saavn"} aria-label={"Jio" + "Saavn"}><FaMusic /></a>}
+              {selectedSong.youtubeUrl && <a href={selectedSong.youtubeUrl} target="_blank" rel="noreferrer" title={"YouTube " + "Music"} aria-label={"YouTube " + "Music"}><SiYoutubemusic /></a>}
+              {selectedSong.appleMusicUrl && <a href={selectedSong.appleMusicUrl} target="_blank" rel="noreferrer" title={"Apple " + "Music"} aria-label={"Apple " + "Music"}><FaApple /></a>}
+              {selectedSong.amazonMusicUrl && <a href={selectedSong.amazonMusicUrl} target="_blank" rel="noreferrer" title={"Amazon " + "Music"} aria-label={"Amazon " + "Music"}><FaAmazon /></a>}
               {!selectedSong.spotifyUrl && !selectedSong.jiosaavnUrl && !selectedSong.youtubeUrl && !selectedSong.appleMusicUrl && !selectedSong.amazonMusicUrl && (
                 <span className="no-links">{selectedSong.status === "UPCOMING" ? "Pre-save link coming soon" : "Listening links coming soon"}</span>
               )}
