@@ -33,5 +33,3 @@ build/
 .vscode/
 
 
-# Password file, never commit
-src/main/resources/application.properties
