@@ -5,8 +5,8 @@ Hindi Indie writer and lyricist.
 
 The website shows all released and upcoming songs
 with cover art, lyric lines, and direct streaming
-links for 【entity-Spotify¦canonical_name=Spotify】, 【entity-JioSaavn¦canonical_name=JioSaavn】, 【entity-YouTube Music¦canonical_name=YouTube Music】,
-【entity-Apple Music¦canonical_name=Apple Music】, and 【entity-Amazon Music¦canonical_name=Amazon Music】.
+links for Spotify, JioSaavn, YouTube Music,
+Apple Music, and Amazon Music.
 
 ## Tech Stack
 
