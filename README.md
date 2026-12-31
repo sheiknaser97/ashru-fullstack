@@ -8,6 +8,20 @@ with cover art, lyric lines, and direct streaming
 links for Spotify, JioSaavn, YouTube Music,
 Apple Music, and Amazon Music.
 
+## Live Demo
+
+- Website: https://ashrumusic.vercel.app
+- Backend API: https://ashru-api.onrender.com/api/songs
+
+Note: Backend is on a free tier and may take
+about a minute to wake up on first visit.
+
+## Deployment
+
+- Frontend: Vercel
+- Backend : Render (Docker)
+- Database: TiDB Cloud (MySQL compatible)
+
 ## Tech Stack
 
 - Frontend: React (Vite), react-icons
